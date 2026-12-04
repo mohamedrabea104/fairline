@@ -1,0 +1,34 @@
+{
+  "name": "fairline-pm-amm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "tsx --test test/*.test.ts",
+    "markets:list": "node scripts/list-markets.cjs",
+    "markets:create": "tsx scripts/create-market.ts",
+    "markets:resolve": "tsx scripts/resolve-market.ts",
+    "proof": "tsx scripts/proof-slice.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "1.98.4",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.1"
+  }
+}

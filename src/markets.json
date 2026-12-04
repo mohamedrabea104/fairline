@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "BTC",
+    "expiryTs": 1796439600,
+    "id": "btc-48800-20261205-0300",
+    "pair": "BTC-USD",
+    "pda": "6SFmUq5T8cTS9reBWauNNi6tabuzooP5Lh8ji5CrXXJ6",
+    "question": "BTC > $48,800 on Dec 5 03:00 UTC \u00b7 6h",
+    "source": "existing-pm-amm",
+    "strike": 48800
+  },
+  {
+    "asset": "ETH",
+    "expiryTs": 1796436000,
+    "id": "eth-1555-20261205-0200",
+    "pair": "ETH-USD",
+    "pda": "237czjg347zr9NDHjBTtBWfX6rf6sDCgz4HE5tePjCZU",
+    "question": "ETH > $1,555 on Dec 5 02:00 UTC \u00b7 6h",
+    "source": "existing-pm-amm",
+    "strike": 1555
+  },
+  {
+    "asset": "SOL",
+    "expiryTs": 1796432400,
+    "id": "sol-63-5-20261205-0100",
+    "pair": "SOL-USD",
+    "pda": "Bqm49PeycFhKfMbdhAW7yMk2o7fqhnskSr8uYMCHsVuR",
+    "question": "SOL > $63.5 on Dec 5 01:00 UTC \u00b7 6h",
+    "source": "existing-pm-amm",
+    "strike": 63.5
+  }
+]
