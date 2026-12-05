@@ -342,6 +342,18 @@ export default function App() {
             <div className="card-label">One-tap devnet wallet</div>
             <div className="wallet-address">
               {burner ? shortKey(burner.publicKey.toBase58()) : "creating…"}
+              {burner && (
+                <button
+                  className="copy-address"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(burner.publicKey.toBase58());
+                    setTradeMessage("Burner address copied.");
+                  }}
+                  type="button"
+                >
+                  Copy address
+                </button>
+              )}
             </div>
             <div className="wallet-balances">
               <span>{balances ? `${balances.usdc.toLocaleString()} mUSDC` : "— mUSDC"}</span>
@@ -352,8 +364,17 @@ export default function App() {
                 ? "Funded by the pm-AMM faucet. No extension, no real money."
                 : walletStatus === "funding"
                   ? "Funding your browser burner wallet…"
-                  : walletError || "Preparing wallet…"}
+                  : balances && balances.usdc > 0 && balances.sol === 0
+                    ? "Mock USDC arrived, but the faucet's devnet SOL reserve is empty, so trades can't pay network fees yet."
+                    : walletError || "Preparing wallet…"}
             </p>
+            {walletStatus === "error" && balances && balances.sol === 0 && burner && (
+              <p className="wallet-help">
+                Fix in ~1 minute: claim free devnet SOL at{" "}
+                <a href="https://faucet.solana.com" target="_blank" rel="noreferrer">faucet.solana.com</a>{" "}
+                to your burner address above, then reload this page.
+              </p>
+            )}
           </aside>
         </section>
 

@@ -116,7 +116,18 @@ h3 { margin: 0; font-size: 21px; line-height: 1.2; }
 }
 .wallet-card { padding: 24px; }
 .card-label { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
-.wallet-address { margin: 12px 0; font-size: 34px; font-weight: 900; letter-spacing: -0.04em; }
+.wallet-address { margin: 12px 0; font-size: 34px; font-weight: 900; letter-spacing: -0.04em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.copy-address {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wallet-help { color: var(--amber); }
 .wallet-balances { display: flex; gap: 8px; flex-wrap: wrap; }
 .wallet-balances span { background: rgba(20, 241, 149, 0.12); color: #bbf7d0; border-radius: 999px; padding: 7px 10px; font-weight: 800; }
 .wallet-card p, .muted { color: var(--muted); line-height: 1.55; }

@@ -44,9 +44,7 @@ FairLine is a model-priced trading terminal for pm-AMM binary markets:
 
 ### Simulated / devnet / disclosed limits
 - **Everything on-chain is Solana devnet with mock USDC.** No real money anywhere. pm-AMM mainnet is an unaudited, centrally-resolved proof of concept per its own docs; FairLine does not touch it.
-- The three markets currently configured in `src/markets.json` are **existing pm-AMM devnet markets** curated by FairLine, not yet FairLine-created. They expire 5 Dec 2026, 01:00–03:00 UTC and must be rolled.
-- FairLine-owned market creation is **blocked on devnet SOL**: the builder wallet holds 1,000 mUSDC but 0 SOL (pm-AMM faucet SOL reserve was empty, `solSkipped: "reserve"`; public RPC airdrop is closed, HTTP 410). One manual claim at https://faucet.solana.com to the builder address unblocks it. See `docs/submission-plan.md`.
-- Until that SOL lands, burner-wallet trades also cannot pay network fees if the faucet SOL reserve stays empty. The UI surfaces balances honestly rather than pretending.
+- The three markets in `src/markets.json` are **FairLine-created** pm-AMM devnet markets (BTC/ETH/SOL, 24h, seeded at model fair value with 100 mUSDC each; keeper rolls daily via `scripts/roll-markets.ts`, resolving expired markets from Coinbase evidence).
 - Resolution is manual (market creator is resolution authority; pm-AMM has no oracle yet). The resolver script uses Coinbase candle closes as evidence, but a human/script still submits the resolution.
 - The "traction" panel counts only trades executed in *this browser* (localStorage). It is not global traction and is labelled as such.
 - The Polymarket reference is a different contract; price gaps vs FairLine fair value are not risk-free arbitrage.
@@ -68,7 +66,7 @@ npm install
 npm run dev        # http://127.0.0.1:4173
 ```
 
-Then open the URL. The signal board refreshes every 15 seconds; a burner wallet is created/funded automatically. Pick a size ($5/$10/$25), and trade from a BUY signal card or the manual YES/NO buttons (requires devnet SOL for fees — see blocker above).
+Then open the URL. The signal board refreshes every 15 seconds; a burner wallet is created/funded automatically. Pick a size ($5/$10/$25), and trade from a BUY signal card or the manual YES/NO buttons. If the faucet's devnet SOL reserve is empty, the wallet card shows how to claim free devnet SOL to your burner address.
 
 Verify without a browser:
 
@@ -95,6 +93,9 @@ scripts/
   create-market.ts        FairLine market factory (seeded at model fair value)
   resolve-market.ts       resolve expired markets from Coinbase evidence
   proof-slice.ts          headless end-to-end proof
+  test-swap.ts            disclosed builder test swap via the app trade path
+  roll-markets.ts         keeper: resolve expired + create next markets
+  find-market.ts          locate markets by name/authority (confirmation recovery)
   common.ts               shared builder wallet/client/funding helpers
 test/model.test.ts        model tests
 docs/submission-plan.md   day-by-day plan to 8 Dec, registration/submission checklist
@@ -104,9 +105,10 @@ docs/proof.md             recorded live proof output + blocker evidence
 
 Secrets: none in code. `.env` is gitignored; the builder devnet keypair lives in `.builder-wallet.json` (0600, gitignored) and only ever holds devnet assets.
 
-## Status (4 Dec 2026, night)
+## Status (5 Dec 2026)
 
 - ✅ Vertical slice working: live data → model → exact quotes → signals in UI; headless proof recorded in `docs/proof.md` (ETH showed a genuine BUY YES: +7.41pt gross, +26.27% net EV after costs).
 - ✅ Tests pass, production build passes, dev server serves 200.
-- ⏳ Blocked: devnet SOL for builder/burner fee payment (manual faucet claim needed) → then create FairLine-owned BTC/ETH/SOL markets and execute a recorded test swap.
-- ⏳ Not yet: public GitHub repo, hosted demo URL, pitch/technical videos, hackathon registration/submission.
+- ✅ Devnet SOL unblocked (builder claimed 10 SOL); FairLine BTC/ETH/SOL 24h markets created on pm-AMM devnet seeded at model fair value; proof re-run against them; one disclosed builder test swap executed through the app's slippage-guarded path (see `docs/proof.md`).
+- ✅ Hosted demo on GitHub Pages (auto-deploys on push); public repo.
+- ⏳ Not yet: pitch/technical videos, hackathon registration/submission (deadline 8 Dec 23:00 Cairo).

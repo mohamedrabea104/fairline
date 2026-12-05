@@ -90,12 +90,34 @@ async function main() {
   if (funded.sol < 0.01) throw new Error(`Builder has ${funded.sol} devnet SOL; faucet did not drip enough SOL`);
 
   const client = builderClient(connection, builder);
-  const created = await client.send.createMarket({
-    name,
-    durationSecs: expiryTs - nowSecs,
-    initialPriceBps,
-    depositUsdc,
-  });
+  let created: { marketPda: string; signature?: string };
+  try {
+    created = await client.send.createMarket({
+      name,
+      durationSecs: expiryTs - nowSecs,
+      initialPriceBps,
+      depositUsdc,
+    });
+  } catch (error) {
+    // The SDK confirms via websocket subscriptions, which fail through some
+    // proxies even when the transaction lands. Recover by finding the market
+    // on-chain by name + authority instead of assuming failure.
+    console.error(`createMarket send error (recovering by name lookup): ${error}`);
+    const { decodeName } = await import("@pm-amm/sdk");
+    let found: string | undefined;
+    for (let attempt = 0; attempt < 12 && !found; attempt += 1) {
+      const markets = await client.fetchAllMarkets(443);
+      const match = markets.find(
+        ({ account }) =>
+          decodeName(account.name) === name &&
+          account.authority.equals(builder.publicKey),
+      );
+      if (match) found = match.publicKey.toBase58();
+      else await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+    if (!found) throw error;
+    created = { marketPda: found };
+  }
 
   const config = {
     id: `fairline-${asset.toLowerCase()}-${expiryTs}`,
