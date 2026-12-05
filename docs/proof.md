@@ -39,3 +39,51 @@ Real market creation attempt (`npm run markets:create -- --asset BTC --deposit 5
 - Fresh-wallet faucet probe confirmed the cause: `{"ok":true,"amount":1000,"sol":0,"solSkipped":"reserve"}` — the faucet's SOL reserve is empty.
 - Public RPC airdrop: HTTP 410, faucet closed on devnet.
 - Result: no FairLine market created yet; burner trades likewise need fee SOL. **Unblock: one manual claim at https://faucet.solana.com to the builder address above (request ~2–5 SOL; ~0.05 SOL rent/fees per market creation, so 0.2+ SOL covers 3 markets + resolution + test trades), or DevnetFaucet.org.** Do not re-claim the pm-AMM faucet for the builder wallet within the hour (429).
+
+## 5 Dec 2026 — FairLine markets created + builder test swap
+
+Devnet SOL unblocked: builder wallet `Hw35zaR8egh42MDNUdsyt7jYzYY1rv9qfppT1zaYPZhv`
+received **10 devnet SOL** (two 5 SOL faucet claims). FairLine-owned 24h markets
+created on pm-AMM devnet, each seeded with 100 mUSDC at model fair value:
+
+| Market | Strike | Fair YES at seed | PDA |
+|---|---|---|---|
+| FAIRLINE BTC > $44,800 @ Dec 6 07:00 UTC | $44,800 | 49.97% | `4xBSdXHU9myQPaDQwSWpm2dvdU5GuxxzqQk3TabF3bTd` |
+| FAIRLINE ETH > $1,405 @ Dec 6 07:00 UTC | $1,405 | ~50.5% | `AZKDwgBBZ2KM7MfiTvL8dHYr5Yyq7GnuE9v7CaR378mv` |
+| FAIRLINE SOL > $57.75 @ Dec 6 07:00 UTC | $57.75 | ~50.6% | `7ynsgG35ekDTCYmy8sUZfKiaX9s9B39o6FgRDrS9rPKD` |
+
+Note: the SDK's websocket confirmation fails through this VM's proxy
+(`TransactionExpiredTimeoutError` / ws SSL errors) even when transactions land.
+`create-market.ts` now recovers the market PDA by on-chain name+authority lookup
+instead of assuming failure; the BTC creation tx
+`5ZuvbCUaNW5SBh3h4Pyou4uwYthZmwb7BB4xjULdu1cxd1vhUahc6Z8xZec37UHC4JH6QnVJKAwoiCmVaGj3tLyL`
+finalized with err=null (builder mUSDC 1,000 → 900).
+
+### Proof re-run against FairLine markets (2026-12-05T06:56:47Z, 10 mUSDC size)
+
+All three correctly **WATCH** minutes after seeding at fair value — no edge is
+manufactured: BTC gross 1.7pt / net EV −1.7%, ETH 0.5pt / −3.9%, SOL NO 2.6pt /
++0.0%. On-chain names match `src/markets.json`; pool values ~98–100 mUSDC.
+Signals are expected to appear as spot moves away from the seeded pool price.
+
+### Disclosed builder test swap (manual side, not a signal)
+
+Through the app's exact trade path (fresh burner → fresh exact quote → 1%
+slippage guard → `send.swap`), scripted in `scripts/test-swap.ts`:
+
+- Burner `3dL1w5mmA9wWoa8vTtXHUQUVLKAV8ZDTPPBoHCLvpYpD` funded by builder with
+  0.05 devnet SOL + 10 mUSDC (fund tx
+  `2S9qGwaMg66UTeiapFDYt1VB7wJ7mHwsFKfQgCdpEkboSkSny99S2vsFWvuhQGqSpXZPCsHxiFA7pgC5cL24yAkv`).
+- Bought NO on FAIRLINE SOL with 5 mUSDC: quote 9.756864 NO tokens, fee
+  0.1 mUSDC, min output 9.659295.
+- Swap tx `4EGTgf2wSxfmzyPnzEMPfnQAGjNztDGdRWQQBMrw7vPxNQMArYD1B2EnheayLdk7SShKfGZ8yNygLBaV5NaQVDam`
+  — **finalized, err=null** (slot 529660742). Burner after: 0.04848605 SOL, 5 mUSDC.
+- This is a builder test to prove the judge flow end-to-end; it is not organic
+  traction and is not counted as such.
+
+### Hosted demo + public repo
+
+- Demo: https://mohamedrabea104.github.io/fairline/ (GitHub Pages, verified
+  200 + app chunk loads; redeploy with `bash scripts/deploy-pages.sh` after rolls).
+- Repo: https://github.com/mohamedrabea104/fairline (public; `.env` and
+  `.builder-wallet.json` gitignored, never tracked).

@@ -39,10 +39,10 @@ Deadline: **Tue 8 Dec 2026, 16:00 ET = 21:00 UTC = 23:00 Africa/Cairo**. Submit 
 
 ## Registration / submission checklist (needs from Mohamed)
 
-- [ ] Devnet SOL claim to builder address above (manual, free).
+- [x] Devnet SOL claim — done 5 Dec (10 SOL arrived); FairLine BTC/ETH/SOL markets created, proof re-run, builder test swap finalized.
 - [ ] Hackathon registration (wallet or Google) + team name + teammate usernames if any.
-- [ ] GitHub account/repo ownership decision (public repo required for PREDICT).
-- [ ] Hosting account decision (Vercel/Netlify/etc.) for the live demo URL.
+- [x] Public GitHub repo: https://github.com/mohamedrabea104/fairline (no secrets tracked).
+- [x] Hosted demo: https://mohamedrabea104.github.io/fairline/ (GitHub Pages; redeploy after rolls via `bash scripts/deploy-pages.sh`).
 - [ ] Approval to post demo link publicly for traction (X/Telegram).
 - [ ] Optional: OrbitFlare/Helius RPC perk signups; Spark Telegram question.
 - [ ] Explicit approval before any mainnet activity — **not planned**; pm-AMM mainnet is unaudited/centrally resolved, FairLine stays devnet.

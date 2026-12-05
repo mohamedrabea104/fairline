@@ -4,6 +4,8 @@
 
 Built for the Solana Perps and Prediction Markets Hackathon (Solana Foundation). Deadline: **Tue 8 Dec 2026, 16:00 ET / 23:00 Africa/Cairo**.
 
+**Live demo:** https://mohamedrabea104.github.io/fairline/ · **Repo:** https://github.com/mohamedrabea104/fairline
+
 ## The problem
 
 Short-horizon binary markets ("BTC above $X in one hour?") are priced by gut feel and stale pool quotes. A trader staring at a pool price of 35% has no idea whether fair value is 30% or 45% — and even when a gap exists, AMM curve slippage plus fees can quietly erase it. Generic prediction-market clones don't solve this; they just add another empty order book.
