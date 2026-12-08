@@ -75,7 +75,11 @@ async function main() {
   );
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+// Explicit exit: the SDK's websocket subscription otherwise keeps the
+// event loop alive (and spams ws errors through the proxy) after success.
+main()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

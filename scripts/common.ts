@@ -85,9 +85,13 @@ export async function confirmByPolling(connection: Connection, signature: string
   throw new Error("Transaction was not confirmed within 30 seconds");
 }
 
-export async function ensureBuilderFunded(connection: Connection, owner: PublicKey) {
+export async function ensureBuilderFunded(
+  connection: Connection,
+  owner: PublicKey,
+  minUsdc = 200,
+) {
   const before = await balances(connection, owner);
-  if (before.sol >= 0.05 && before.usdc >= 200) return before;
+  if (before.sol >= 0.05 && before.usdc >= minUsdc) return before;
 
   const response = await fetch(FAUCET_URL, {
     method: "POST",
